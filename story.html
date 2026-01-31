@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Your Adventure</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #c2e59c, #64b3f4);
+      padding: 50px 20px;
+    }
+    h1 {
+      font-size: 42px;
+      color: #4b0082;
+      text-shadow: 2px 2px #fff;
+    }
+    input {
+      font-size: 20px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 2px solid #4b0082;
+      width: 300px;
+      text-align: center;
+    }
+    button {
+      font-size: 22px;
+      padding: 12px 30px;
+      margin: 15px;
+      cursor: pointer;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(to right, #dd2476, #ff512f);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Create Your Adventure!</h1>
+
+  <input type="text" id="charName" placeholder="Character Name"><br>
+  <input type="text" id="petName" placeholder="Pet Name"><br>
+  <input type="text" id="place" placeholder="Place"><br>
+  <input type="text" id="twist" placeholder="Twist/Surprise"><br>
+
+  <button onclick="createStory()">Create Story</button>
+  <br><br>
+  <button onclick="window.location.href='index.html'">Back to Home</button>
+
+  <script>
+    function createStory() {
+      const charName = document.getElementById('charName').value || 'Alex';
+      const petName = document.getElementById('petName').value || 'Fluffy';
+      const place = document.getElementById('place').value || 'Mystic Forest';
+      const twist = document.getElementById('twist').value || 'discovered a hidden cave';
+
+      // Long story with multiple lines
+      const story = `${charName} and their trusty pet ${petName} were walking through the ${place} when suddenly, they felt a strange wind.  
+The trees whispered secrets, and the sun disappeared behind a cloud.  
+Just as ${charName} stepped forward, they ${twist}!  
+They couldn’t believe what they saw: sparkling lights danced in the sky, and a path appeared that no one had ever noticed before.  
+Together with ${petName}, ${charName} decided to follow the path, not knowing what magical adventure awaited them.  
+They laughed, they ran, and they solved riddles that appeared along the way.  
+Finally, at the heart of the ${place}, they discovered a treasure chest, but opening it revealed something even more amazing than gold — a message that promised more adventures and mysteries ahead!`;
+
+      // Save story to localStorage for result page
+      localStorage.setItem('myStory', story);
+
+      // Redirect to story result page
+      window.location.href = 'story-result.html';
+    }
+  </script>
+
+</body>
+</html>

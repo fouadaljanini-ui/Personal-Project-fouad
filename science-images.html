@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Science Images</title>
+  <style>
+    body {
+      font-family: Arial; text-align:center;
+      background: linear-gradient(to bottom,#11998e,#38ef7d);
+      margin:0; padding:0; display:flex; justify-content:center; align-items:center; height:100vh;
+    }
+    .phone {
+      width:360px; max-width:90%; background:#fff; border-radius:25px; padding:20px; text-align:center;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+    img { width:200px; border-radius:12px; }
+    button { padding:10px 20px; margin:5px; border-radius:12px; border:none; cursor:pointer; font-weight:bold; }
+    #backBtn { background:#2196f3; color:white; margin-top:15px; }
+    #timer { font-size:18px; font-weight:bold; }
+    #fact { margin-top:10px; font-style:italic; min-height:20px; }
+  </style>
+</head>
+<body>
+<div class="phone">
+<h2>Biology – Picture Quiz</h2>
+<p id="timer">⏱ Time: 10</p>
+<img id="img" src="" alt="animal">
+<p id="question"></p>
+
+<button onclick="answer('a')">Option A</button>
+<button onclick="answer('b')">Option B</button>
+<button onclick="answer('c')">Option C</button>
+
+<p id="fact"></p>
+
+<button id="backBtn" onclick="location.href='science-home.html'">🔙 Back to Science Home</button>
+
+<audio id="ding" src="ding.mp3"></audio>
+<audio id="buzz" src="buzz.mp3"></audio>
+</div>
+
+<script>
+const questions = [
+  {img:"lion.png", q:"What animal is this?", options:["Mammal","Bird","Fish"], answer:"a", fact:"Lions are mammals and live in grasslands."},
+  {img:"penguin.png", q:"What animal is this?", options:["Mammal","Bird","Fish"], answer:"b", fact:"Penguins are birds that can't fly."},
+  {img:"dolphin.png", q:"What animal is this?", options:["Mammal","Bird","Fish"], answer:"a", fact:"Dolphins are mammals and live in water."},
+  {img:"owl.png", q:"What animal is this?", options:["Mammal","Bird","Fish"], answer:"b", fact:"Owls are birds that hunt at night."},
+  {img:"shark.png", q:"What animal is this?", options:["Mammal","Bird","Fish"], answer:"c", fact:"Sharks are fish living in the ocean."}
+];
+
+let index=0;
+const imgEl=document.getElementById("img");
+const qEl=document.getElementById("question");
+const buttons=document.querySelectorAll("button");
+const factEl=document.getElementById("fact");
+const timerEl=document.getElementById("timer");
+const ding=document.getElementById("ding");
+const buzz=document.getElementById("buzz");
+
+function loadQuestion(){
+  imgEl.src=questions[index].img;
+  qEl.innerText=questions[index].q;
+  buttons[0].innerText=questions[index].options[0];
+  buttons[1].innerText=questions[index].options[1];
+  buttons[2].innerText=questions[index].options[2];
+  factEl.innerText="";
+  time=10;
+  clearInterval(clock);
+  clock=setInterval(()=>{
+    time--;
+    timerEl.innerText="⏱ Time: "+time;
+    if(time===0){buzz.play(); factEl.innerText="⏰ Time’s up! "+questions[index].fact; clearInterval(clock);}
+  },1000);
+}
+
+let time=10;
+let clock=setInterval(()=>{},1000);
+
+function answer(choice){
+  const ansMap={0:"a",1:"b",2:"c"};
+  let selected=ansMap[[...buttons].indexOf(event.target)];
+  if(selected===questions[index].answer){
+    ding.play();
+    factEl.innerText="✅ Correct! "+questions[index].fact;
+    index++;
+    if(index<questions.length){
+      setTimeout(loadQuestion,1000);
+    } else {
+      factEl.innerText+=" 🏆 All questions completed!";
+      clearInterval(clock);
+    }
+  } else {
+    buzz.play();
+    factEl.innerText="❌ Wrong! Hint: "+questions[index].fact;
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math Quiz Adventure</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding-top: 50px;
+      background-color: #f0f8ff; /* nice light color */
+    }
+    h1 {
+      font-size: 36px;
+      color: #1e90ff;
+    }
+    p {
+      font-size: 24px;
+    }
+    input {
+      font-size: 20px;
+      padding: 5px;
+      width: 100px;
+      margin-top: 10px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #104e8b;
+    }
+    #message {
+      font-size: 20px;
+      margin-top: 20px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Math Quiz Adventure!</h1>
+  <p id="question">Loading question...</p>
+
+  <input type="number" id="answer" placeholder="Your answer">
+  <br>
+  <button onclick="checkAnswer()">Check Answer</button>
+  <br><br>
+  <button onclick="window.location.href='index.html'">Back to Home</button>
+
+  <p id="message"></p>
+  <p id="score"></p>
+
+  <!-- Audio files -->
+  <audio id="correctSound" src="ding.mp3"></audio>
+  <audio id="wrongSound" src="buzz.mp3"></audio>
+
+  <script>
+    let score = 0;
+    let questionCount = 0;
+    let currentAnswer = 0;
+
+    function generateQuestion() {
+      questionCount++;
+      const types = ['+', '-', '*', '/'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      let a = Math.floor(Math.random() * 20) + 1;
+      let b = Math.floor(Math.random() * 20) + 1;
+
+      if(type === '/') {
+        a = a * b; // make divisible
+      }
+
+      switch(type) {
+        case '+': currentAnswer = a + b; break;
+        case '-': currentAnswer = a - b; break;
+        case '*': currentAnswer = a * b; break;
+        case '/': currentAnswer = a / b; break;
+      }
+
+      document.getElementById('question').innerText = `Question ${questionCount}: What is ${a} ${type} ${b}?`;
+      document.getElementById('answer').value = '';
+      document.getElementById('message').innerText = '';
+    }
+
+    function checkAnswer() {
+      const userAnswer = Number(document.getElementById('answer').value);
+      const messageEl = document.getElementById('message');
+      const correctSound = document.getElementById('correctSound');
+      const wrongSound = document.getElementById('wrongSound');
+
+      if(userAnswer === currentAnswer) {
+        score++;
+        messageEl.style.color = 'green';
+        messageEl.innerText = "🎉 Correct! Great job!";
+        correctSound.currentTime = 0;
+        correctSound.play();
+      } else {
+        messageEl.style.color = 'red';
+        messageEl.innerText = `❌ Oops! The right answer was ${currentAnswer}.`;
+        wrongSound.currentTime = 0;
+        wrongSound.play();
+      }
+
+      if(questionCount < 5) {
+        setTimeout(generateQuestion, 1500);
+      } else {
+        setTimeout(showFinalScore, 1500);
+      }
+    }
+
+    function showFinalScore() {
+      document.getElementById('question').innerText = "Quiz Completed!";
+      document.getElementById('answer').style.display = 'none';
+      document.querySelector('button[onclick="checkAnswer()"]').style.display = 'none';
+      document.getElementById('message').innerText = '';
+      document.getElementById('score').innerText = `Your Score: ${score} / 5 🎯`;
+    }
+
+    // Start first question
+    generateQuestion();
+  </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Science Home</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(#0f2027, #203a43, #2c5364);
+      font-family: Arial, sans-serif;
+      color: white;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone {
+      width: 360px;
+      max-width: 90%;
+      background-color: #111;
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .images-btn {
+      background-color: #4caf50;
+      color: black;
+    }
+
+    .blanks-btn {
+      background-color: #2196f3;
+      color: white;
+    }
+
+    .age {
+      font-size: 12px;
+      opacity: 0.7;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="phone">
+    <h1>Science Quiz</h1>
+    <p>Select a section</p>
+
+    <button class="images-btn"
+      onclick="location.href='science-images.html'">
+      Science Images (Biology)
+    </button>
+    <div class="age">
+      Suggested age: under 10 years old
+    </div>
+
+    <button class="blanks-btn"
+      onclick="location.href='science-blanks.html'">
+      Science Blanks (Chem / Physics)
+    </button>
+    <div class="age">
+      Suggested age: 11 – 14 years old
+    </div>
+<button onclick="location.href='index.html'">
+  🏠 Back to Home
+</button>
+
+  </div>
+
+</body>
+</html>

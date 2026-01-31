@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Science Blanks</title>
+  <style>
+    body {
+      font-family: Arial; text-align: center;
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      color: white; margin:0; padding:0; display:flex; justify-content:center; align-items:center; height:100vh;
+    }
+    .phone {
+      width:360px; max-width:90%; background:#111; border-radius:25px; padding:20px; text-align:center;
+      box-shadow:0 0 20px rgba(0,0,0,0.7);
+    }
+    input { padding:8px; font-size:16px; width:80%; margin-top:10px; }
+    button { padding:10px 20px; margin:10px; border-radius:12px; border:none; cursor:pointer; }
+    #checkBtn { background:#4caf50; color:black; }
+    #backBtn { background:#2196f3; color:white; margin-top:10px; }
+    #feedback { margin-top:10px; min-height:20px; font-weight:bold; }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <h2 id="title">Chemistry Section</h2>
+  <p id="question"></p>
+  <input type="text" id="answer">
+  <br>
+  <button id="checkBtn" onclick="check()">Check</button>
+  <p id="feedback"></p>
+  <button id="backBtn" onclick="location.href='science-home.html'">🔙 Back to Science Home</button>
+
+  <audio id="ding" src="ding.mp3"></audio>
+  <audio id="buzz" src="buzz.mp3"></audio>
+</div>
+
+<script>
+const chemistry = [
+ {q:"Water formula?", a:"h2o", hint:"It has H."},
+ {q:"NaCl is called?", a:"salt", hint:"Common kitchen ingredient."},
+ {q:"Gas plants need?", a:"carbon dioxide", hint:"CO2 name."},
+ {q:"Boiling point of water (°C)?", a:"100", hint:"It's a 3-digit number."},
+ {q:"pH of neutral?", a:"7", hint:"Middle of pH scale."},
+ {q:"Solid to liquid?", a:"melting", hint:"Opposite of freezing."},
+ {q:"Symbol for oxygen?", a:"o", hint:"One letter."},
+ {q:"Rust needs iron and?", a:"oxygen", hint:"From the air."},
+ {q:"Acid taste?", a:"sour", hint:"Like lemon taste."},
+ {q:"Base taste?", a:"bitter", hint:"Opposite of sweet."}
+];
+
+const physics = [
+ {q:"Force = mass × ?", a:"acceleration", hint:"Newton's 2nd law."},
+ {q:"Unit of force?", a:"newton", hint:"Named after a famous scientist."},
+ {q:"Energy of motion?", a:"kinetic", hint:"Starts with 'k'."},
+ {q:"Speed unit?", a:"m/s", hint:"Meters per second."},
+ {q:"Opposite of push?", a:"pull", hint:"It’s simple!"}, 
+ {q:"Gravity pulls?", a:"down", hint:"Direction to earth."},
+ {q:"Sound travels as?", a:"waves", hint:"what you see on a beach."},
+ {q:"Energy unit?", a:"joule", hint:"J unit."},
+ {q:"Earth rotation causes?", a:"day", hint:"24 hours."},
+ {q:"Light speed is?", a:"fast", hint:"Extremely quick."}
+];
+
+let set = chemistry;
+let index = 0;
+let mode = "chem";
+
+const question = document.getElementById("question");
+const answer = document.getElementById("answer");
+const feedback = document.getElementById("feedback");
+const title = document.getElementById("title");
+const ding = document.getElementById("ding");
+const buzz = document.getElementById("buzz");
+
+question.innerText = set[index].q;
+
+function check(){
+  let ans = answer.value.toLowerCase().trim();
+  if(ans === set[index].a){
+    ding.play();
+    index++;
+    feedback.innerText = "✅ Correct!";
+    if(index === set.length){
+      if(mode==="chem"){
+        mode="phys"; set=physics; index=0;
+        title.innerText="Physics Section";
+        feedback.innerText="🎉 Chemistry complete! Physics unlocked.";
+      } else {
+        feedback.innerText="🏆 All science completed!";
+        return;
+      }
+    }
+    question.innerText = set[index].q;
+    answer.value="";
+  } else {
+    buzz.play();
+    feedback.innerText="❌ Wrong! Hint: " + set[index].hint;
+  }
+}
+</script>
+</body>
+</html>
+
+
